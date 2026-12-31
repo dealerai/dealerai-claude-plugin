@@ -17,13 +17,14 @@ Find customers who are waiting for a person, and draft a reply for each. Use the
 
 ## 1. Find who is waiting
 
-1. Call `search_conversations` with `daysBack` 3, or the period the user names, and `count` 50. Follow `next_cursor` for at most 4 pages.
-2. Leave out rows with `is_archived`, and rows whose `status_details` is `Stopped` (the customer opted out) or `AntiSpamLaw` (the message is about the anti-spam law). Say how many you left out for the second reason, so that a person can look at them.
-3. Call `get_conversation` with `maxMessages` 20 for at most 20 rows. Take status `Paused` first (the AI is not answering), then rows with `unread` above 0, then the newest.
+1. Call `filter_conversations` with `waitingOnly` true and `from` set to 3 days ago, or the period the user names. It returns the chats where the customer wrote last, with `waiting_since`. Follow `next_cursor` for at most 4 pages: a page can be empty and still have a next one.
+2. Call `search_conversations` with `daysBack` 3, or the same period, and `count` 50, for at most 2 pages. Pick only the rows whose `last_message` promises that a person will answer, call or confirm.
+3. Call `get_conversation` with `maxMessages` 20 for at most 20 of these rows, longest wait first. Leave out a conversation that has `is_archived`, or whose `status_details` is `Stopped` (the customer opted out) or `AntiSpamLaw` (the message is about the anti-spam law). Say how many you left out for the last reason, so that a person can look at them.
 4. Put a customer on the list when one of these is true:
-   - **No answer**: the last real message has `is_from_user` true and it needs an answer. A "thank you" does not. If the status is `Active` and the message is less than 15 minutes old, the AI may still answer: leave it out.
+   - **No answer**: the last real message has `is_from_user` true and it needs an answer. A "thank you" does not.
    - **Promised contact**: the customer was told that a person would answer, call or confirm, and no later message shows that it happened.
-5. If the customer asks to stop being contacted, write no draft. Tell the user.
+5. If the status is `Active` and the message is from today, the AI may still answer. Do not count this customer as waiting and write no draft. Name them in one line at the end: "The AI may still answer".
+6. If the customer asks to stop being contacted, write no draft. Tell the user.
 
 ## 2. Show the list and the drafts
 
@@ -37,7 +38,7 @@ Say how many customers are waiting, how many conversations you read, and how man
 
 Whenever you offer to send, tell the user all three of these points:
 
-- The user must take the conversation over first. The AI then stops answering in it and in the customer's other conversations of the same follow-up sequence. A running follow-up sequence ends for good. Only the DealerAI portal can give the conversation back to the AI.
+- The user must take the conversation over first. The AI then stops answering in it and in the customer's other conversations of the same follow-up sequence. A running follow-up sequence ends for good. The user can give the conversation back to the AI later, here or in the DealerAI portal.
 - Except by email, the customer sees "Live agent (first name) joined the conversation."
 - The reply goes to the real customer under the user's first name and cannot be taken back.
 
