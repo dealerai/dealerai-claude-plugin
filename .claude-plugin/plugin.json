@@ -9,6 +9,7 @@
     "url": "https://dealerai.com"
   },
   "homepage": "https://docs.dealerai.com/docs/integrations/ai-connector",
+  "repository": "https://github.com/dealerai/dealerai-claude-plugin",
   "license": "MIT",
   "keywords": ["car dealership", "automotive", "leads", "customer follow-up"],
   "icon": "./.claude-plugin/icon.png",
