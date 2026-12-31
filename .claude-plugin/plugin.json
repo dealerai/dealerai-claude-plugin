@@ -11,7 +11,7 @@
   "homepage": "https://docs.dealerai.com/docs/integrations/ai-connector",
   "license": "MIT",
   "keywords": ["car dealership", "automotive", "leads", "customer follow-up"],
-  "icon": "./assets/icon.png",
+  "icon": "./.claude-plugin/icon.png",
   "documentationUrl": "https://docs.dealerai.com/docs/integrations/ai-connector",
   "supportUrl": "https://dealerai.com/support",
   "privacyPolicyUrl": "https://dealerai.com/privacy/ai-connector"
