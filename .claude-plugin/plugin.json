@@ -1,0 +1,18 @@
+{
+  "name": "dealerai",
+  "displayName": "DealerAI",
+  "version": "1.0.0",
+  "description": "For car dealership staff who use DealerAI: find customers waiting for an answer, check new leads, and find outdated store information. Nothing is sent or changed without your approval.",
+  "author": {
+    "name": "DealerAI",
+    "email": "contact@dealerai.com",
+    "url": "https://dealerai.com"
+  },
+  "homepage": "https://docs.dealerai.com/docs/integrations/ai-connector",
+  "license": "MIT",
+  "keywords": ["car dealership", "automotive", "leads", "customer follow-up"],
+  "icon": "./assets/icon.png",
+  "documentationUrl": "https://docs.dealerai.com/docs/integrations/ai-connector",
+  "supportUrl": "https://dealerai.com/support",
+  "privacyPolicyUrl": "https://dealerai.com/privacy/ai-connector"
+}
