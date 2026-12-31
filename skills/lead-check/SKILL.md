@@ -30,18 +30,18 @@ Review new leads and show which ones need a person. Use the DealerAI connector. 
 
 ## 2. Look for a next step
 
-For each lead from `get_lead`, a next step is any of these:
+For each lead from `get_lead`, look in this order and stop at the first next step you find:
 
-- **Appointment**: it has an `appointment_id`. Call `get_appointment`. If the time has passed, it is not a next step. If the status is `requested`, `booking_refused`, `unclear` or `unknown`, the store still has to confirm or check the time: flag it as "appointment to confirm".
-- **Follow-up**: `list_enrollments` with the lead's `contact_id` and `status` `Active` returns a row without `is_test`.
-- **Conversation**: `get_conversation` with the lead's `conversation_id` and `maxMessages` 20 shows an answer from a staff member after the lead was made. The transcript does not mark who wrote for the store: count a store message as staff only when it comes after a line such as "Live agent (name) joined the conversation." An answer from the AI is not enough.
+- **Appointment**: it has an `appointment_id`. Call `get_appointment`. If the time has passed, it is not a next step. If the status is `requested`, `booking_refused`, `unclear` or `unknown`, the store still has to confirm or check the time: flag it as "appointment to confirm", unless the conversation check below shows that staff already confirmed it. With `booked`, `confirmed` or `made_by_staff` the next step is there.
+- **Follow-up**: `list_enrollments` with the lead's `contact_id` and `status` `Active` returns a row without `is_test` whose `next_step_due` is within 7 days. A later one is not a next step: mention its date. A follow-up does not settle an appointment to confirm.
+- **Conversation**: `get_conversation` with the lead's `conversation_id` and `maxMessages` 20 shows an answer from a staff member after the lead was made. The transcript does not mark who wrote for the store: count a store message as staff only when it comes after a line such as "Live agent (name) joined the conversation." An answer from the AI is not enough. Rows with the type `event` or `log` are not messages, and `name` can be the customer's name on a store message too: go by `is_from_user`.
 
 If none is there, flag the lead as "no next step visible". If a permission was missing for one of these checks, or the lead has no `contact_id` or `conversation_id`, say that you could not check it. Do not call that "no next step".
 
 ## 3. Report
 
 1. One line: the store, the period, how many leads there are, and how many need a person. The last number must match the list below it.
-2. **Needs a person**, most urgent first: not sent, then appointment to confirm, then no next step visible, then unknown. For each: name, what they want, when the lead came in, why it is flagged, and what to do next.
+2. **Needs a person**, most urgent first: not sent, then appointment to confirm, then no next step visible, then unknown. Put `pending` leads there only when they are more than a day old. For each: name, what they want (from the lead's type and vehicles, and the conversation if you read it), when the lead came in, why it is flagged, and what to do next.
 3. **Looks fine**: the other leads, one short line each.
 
 Always say that DealerAI does not show calls, or work done in the CRM or outside DealerAI, so a flagged lead may already be handled. Say how many leads you did not read in detail. Give times in the result's `time_zone`.

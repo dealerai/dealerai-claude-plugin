@@ -23,13 +23,13 @@ Call `get_dealership_profile`, `get_dealership_hours`, `list_personnel`, `list_p
 
 - **Promotions**: `end_date` has passed but `is_active` is true. Ends in the next 14 days. No `end_date`. The list can hold ended promotions, so check every date.
 - **Holidays**: the list shows only upcoming ones. Name public holidays of the next 90 days in the store's region that are missing, and ask whether the store closes. Ask the user to check the dates. Flag a holiday that does not cover every department.
-- **Hours**: a department without hours, or a closing time before the opening time.
-- **Staff**: the same person twice, or an entry without phone and email. Ask whether anyone on the list has left: the tools cannot show that.
-- **Knowledge base**: past dates or years, ended offers, two entries that disagree, and entries that disagree with the hours, holidays, staff, promotions or address. Flag entries that are not trained: the AI does not use them yet.
+- **Hours**: a department without hours, or a closing time before the opening time. `opening` and `closing` list the days from Monday to Sunday. Ignore `is_trained` on the weekly hours: the AI uses them without training.
+- **Staff**: the same person twice, or an entry with neither a phone nor an email. Ask whether anyone on the list has left: the tools cannot show that.
+- **Knowledge base**: past dates or years, ended offers, two entries that disagree, and entries that disagree with the hours, holidays, staff, promotions or address. Flag knowledge base entries and holidays with `is_trained` false: the AI may not use them yet.
 
 ## 3. Report
 
-Give one table: what is saved now, what looks wrong and why, and the suggested change. Keep two groups apart: **Outdated or conflicting**, which the data shows, and **Please confirm**, which only the store can answer. If all is well, say so. Say what you could not check.
+Give two groups. **Outdated or conflicting**, which the data shows: a table with what is saved now, what looks wrong and why, and the suggested change. **Please confirm**, which only the store can answer: a list of questions. If all is well, say so. Say what you could not check.
 
 ## 4. Change, only after a yes
 
